@@ -8,7 +8,14 @@ resolver = "2"
 name = "my-slint-kit"
 version = "0.1.0"
 edition = "2021"
-authors = ["Antigravity"]
+authors = ["Faez Barghasa <faez.barghasa.org@gmail.com>"]
+description = "Reusable UI component kit for Slint"
+license = "MIT"
+repository = "https://github.com/FaezBarghasa/slintcn"
+documentation = "https://docs.rs/my-slint-kit"
+readme = "README.md"
+keywords = ["slint", "ui", "gui", "components"]
+categories = ["gui"]
 
 [features]
 default = ["std"]

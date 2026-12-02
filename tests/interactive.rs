@@ -11,12 +11,13 @@ fn init_test_backend() {
         impl slint::platform::Platform for TestPlatform {
             fn create_window_adapter(
                 &self,
-            ) -> Result<std::rc::Rc<dyn slint::platform::WindowAdapter>, slint::PlatformError> {
+            ) -> Result<std::rc::Rc<dyn slint::platform::WindowAdapter>, slint::PlatformError>
+            {
                 Ok(self.window.clone())
             }
         }
         let window = slint::platform::software_renderer::MinimalSoftwareWindow::new(
-            slint::platform::software_renderer::RepaintBufferType::ReusedBuffer
+            slint::platform::software_renderer::RepaintBufferType::ReusedBuffer,
         );
         let _ = slint::platform::set_platform(std::boxed::Box::new(TestPlatform { window }));
     });
@@ -32,14 +33,14 @@ fn test_interactive_components() {
     assert_eq!(preview.get_test_input_text(), "Hello Slint");
 
     // 2. Checkbox toggling
-    assert_eq!(preview.get_test_checkbox_checked(), true);
+    assert!(preview.get_test_checkbox_checked());
     preview.set_test_checkbox_checked(false);
-    assert_eq!(preview.get_test_checkbox_checked(), false);
+    assert!(!preview.get_test_checkbox_checked());
 
     // 3. Switch toggling
-    assert_eq!(preview.get_test_switch_checked(), true);
+    assert!(preview.get_test_switch_checked());
     preview.set_test_switch_checked(false);
-    assert_eq!(preview.get_test_switch_checked(), false);
+    assert!(!preview.get_test_switch_checked());
 
     // 4. Slider updates and proportional progress bar evaluation
     assert_eq!(preview.get_test_slider_value(), 50.0);

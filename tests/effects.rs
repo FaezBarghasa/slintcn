@@ -13,12 +13,13 @@ fn init_test_backend() {
         impl slint::platform::Platform for TestPlatform {
             fn create_window_adapter(
                 &self,
-            ) -> Result<std::rc::Rc<dyn slint::platform::WindowAdapter>, slint::PlatformError> {
+            ) -> Result<std::rc::Rc<dyn slint::platform::WindowAdapter>, slint::PlatformError>
+            {
                 Ok(self.window.clone())
             }
         }
         let window = slint::platform::software_renderer::MinimalSoftwareWindow::new(
-            slint::platform::software_renderer::RepaintBufferType::ReusedBuffer
+            slint::platform::software_renderer::RepaintBufferType::ReusedBuffer,
         );
         let _ = slint::platform::set_platform(std::boxed::Box::new(TestPlatform { window }));
     });
@@ -31,15 +32,15 @@ fn test_theme_switching_runtime() {
     let theme = preview.global::<Theme>();
 
     // Assert defaults
-    assert_eq!(theme.get_is_dark(), false);
+    assert!(!theme.get_is_dark());
 
     // Assert toggle_theme
     my_slint_kit::theme::toggle_theme(&preview);
-    assert_eq!(theme.get_is_dark(), true);
+    assert!(theme.get_is_dark());
 
     // Assert set_dark_mode
     my_slint_kit::theme::set_dark_mode(&preview, false);
-    assert_eq!(theme.get_is_dark(), false);
+    assert!(!theme.get_is_dark());
 }
 
 #[test]
@@ -49,17 +50,17 @@ fn test_high_fidelity_fallback() {
     let theme = preview.global::<Theme>();
 
     // Assert defaults
-    assert_eq!(theme.get_enable_high_fidelity(), true);
+    assert!(theme.get_enable_high_fidelity());
 
     // Disable high fidelity and verify state change
     my_slint_kit::theme::set_high_fidelity(&preview, false);
-    assert_eq!(theme.get_enable_high_fidelity(), false);
+    assert!(!theme.get_enable_high_fidelity());
 }
 
 #[test]
 fn test_slow_animations_env() {
     init_test_backend();
-    
+
     // Set env variable
     std::env::set_var("SLINT_SLOW_ANIMATIONS", "1");
 

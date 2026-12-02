@@ -1,6 +1,6 @@
 use my_slint_kit::Preview;
-use std::time::Instant;
 use std::sync::Once;
+use std::time::Instant;
 
 static INIT: Once = Once::new();
 
@@ -12,12 +12,13 @@ fn init_test_backend() {
         impl slint::platform::Platform for TestPlatform {
             fn create_window_adapter(
                 &self,
-            ) -> Result<std::rc::Rc<dyn slint::platform::WindowAdapter>, slint::PlatformError> {
+            ) -> Result<std::rc::Rc<dyn slint::platform::WindowAdapter>, slint::PlatformError>
+            {
                 Ok(self.window.clone())
             }
         }
         let window = slint::platform::software_renderer::MinimalSoftwareWindow::new(
-            slint::platform::software_renderer::RepaintBufferType::ReusedBuffer
+            slint::platform::software_renderer::RepaintBufferType::ReusedBuffer,
         );
         let _ = slint::platform::set_platform(std::boxed::Box::new(TestPlatform { window }));
     });
