@@ -1,0 +1,33 @@
+---
+okf_version: "0.2"
+type: Function
+title: mu_get_clip_rect
+resource: referrence/microui/src/microui.c
+tags:
+  - "lang:c"
+  - "type:Function"
+  - "module:referrence"
+  - "domain:microui"
+  - "git:branch:master"
+  - "git:repo:slintcn"
+timestamp: "2026-08-02T09:09:10Z"
+concept_id: referrence/microui/src/microui/mu_get_clip_rect
+language: c
+---
+
+# mu_get_clip_rect
+
+## Signature
+
+```c
+mu_Rect mu_get_clip_rect(mu_Context *ctx)
+```
+
+## Source
+Lines 260–263 in `referrence/microui/src/microui.c`
+
+## Relationships
+
+| Type | Target |
+|------|--------|
+| related | [microui](/referrence/microui/src/microui.md) |
